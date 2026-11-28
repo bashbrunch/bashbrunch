@@ -206,7 +206,8 @@ Models are completely dependent on the provider. BashBrunch does not provide any
 | `--remote <url>`              | Start a remote session       | `-R`                   |
 | `--remote-password <secret>`  | Password for remote session  | `-S`                   |
 | `--remote-max-wait <seconds>` | Pause time between retries   | `-W`                   |
-| `--proxy <proxy>`             | Start in proxy mode          | `-X`                   |
+| `--proxy`                     | Start in proxy mode          | `-X`                   |
+| `--broadcast`                 | Start in broadcast mode      | `-B`                   |
 
 ## Remote Sessions
 
@@ -218,7 +219,11 @@ Remote sessions are started and configured by the flags only. Additionally, to u
 
 BashBrunch assumes that the remote server is RESTful. For reference, check the remote server codebase (bare-minimum implementation) at [@bashbrunch/remote-server](https://github.com/bashbrunch/remote-server).
 
-## Proxy Mode
+### Broadcast Mode
+
+BashBrunch has a broadcast mode, which is used to broadcast user messages to remote BashBrunch connections. It is just an interface to run BashBrunch in other device while controlling it from your device.
+
+### Proxy Mode
 
 BashBrunch supports proxy mode, which allows the Proxy Mode BashBrunch to connect to remote server and act as a proxy for providing AI responses. This is useful when you have a powerful device that has a great providers setup, but you want to use it from a different device.
 
