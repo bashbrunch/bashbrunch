@@ -37,4 +37,6 @@ Startup flags:
     Pause time between retries
   --proxy, -X
     Start in proxy mode
+  --broadcast, -B
+    Start in broadcast mode
 

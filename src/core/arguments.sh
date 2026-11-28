@@ -1,5 +1,6 @@
 resuming=0
 proxying=0
+broadcasting=0
 incognito=0
 colorfree=0
 remote_url=""
@@ -74,6 +75,9 @@ parse_args() {
 
   requisite_check "$*" "--proxy" "--remote" "-R"
   requisite_check "$*" "-X" "--remote" "-R"
+
+  requisite_check "$*" "--broadcast" "--remote" "-R"
+  requisite_check "$*" "-B" "--remote" "-R"
 
   while [ $# -gt 0 ]; do
     arg="$1"
@@ -171,6 +175,9 @@ parse_args() {
         ;;
       --proxy|-X)
         proxying=1
+        ;;
+      --broadcast|-B)
+        broadcasting=1
         ;;
     esac
   done

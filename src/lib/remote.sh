@@ -151,7 +151,6 @@ fetch_remote_data() {
 
     local keys=$(fetch_keys "$endpoint")
     local key=$(get_next_key "$cursor_key" "$keys")
-    get_next_key "$cursor_key" "$keys"
 
     if [ -z "$key" ]; then
       continue

@@ -7,6 +7,7 @@ if [ -n "$BRUNCH_ROOT" ]; then
   brunch_root="$BRUNCH_ROOT"
 fi
 
+source "$brunch_root/src/lib/cleanup.sh"
 source "$brunch_root/src/lib/colors.sh"
 source "$brunch_root/src/lib/utils.sh"
 source "$brunch_root/src/lib/remote.sh"
@@ -26,6 +27,10 @@ source "$brunch_root/src/tool/ssf.sh"
 source "$brunch_root/src/loop/user.sh"
 source "$brunch_root/src/loop/ai.sh"
 source "$brunch_root/src/loop/proxy.sh"
+source "$brunch_root/src/loop/broadcast.sh"
+
+register_cleanup stop_logs_trail
+register_cleanup cleanup_session
 
 export_variables
 export_functions
@@ -43,6 +48,19 @@ println ""
 
 extensions_load
 
+if [ $proxying -ne 0 ]; then
+  println "Running in proxy mode."
+  println ""
+fi
+
+if [ $broadcasting -ne 0 ]; then
+  println "Running in broadcast mode."
+  println "Be alert, the assistant is interrupted by your input."
+  println ""
+
+  start_logs_trail
+fi
+
 while [ true ]; do
   if [ "$requested_exit" -ne 0 ]; then
     break
@@ -53,6 +71,8 @@ while [ true ]; do
 
   if [ $proxying -ne 0 ]; then
     proxy_loop
+  elif [ $broadcasting -ne 0 ]; then
+    broadcast_loop
   elif [ "$active" = "user" ]; then
     use_color_user
     user_loop
