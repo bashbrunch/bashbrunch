@@ -25,7 +25,7 @@ add_chat() {
   remote_push "logs" "${line}\n"
 }
 
-post_session() {
+cleanup_session() {
   use_color_reset
 
   if [ "$incognito" -ne 0 ]; then
@@ -37,6 +37,4 @@ post_session() {
   println "\n\n(Session saved)"
   println "Resume with: brunch --resume $session_id"
 }
-
-trap 'post_session' EXIT
 
