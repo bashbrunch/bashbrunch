@@ -4,12 +4,13 @@ model=$2
 prompt=$3
 
 response=$(codex exec \
-  -c model_reasoning_effort='"medium"' \
+  --config 'approvals_reviewer="auto_review"' \
+  --ephemeral \
   --model "$model" \
   --sandbox read-only \
   --skip-git-repo-check \
-  -o /dev/stdout \
-  "$prompt"
+  "$prompt" \
+  2>/dev/null
 )
 
 printf '%s\n' "$response"
