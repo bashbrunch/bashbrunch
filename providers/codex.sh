@@ -7,7 +7,6 @@ response=$(codex exec \
   -c model_reasoning_effort='"medium"' \
   --model "$model" \
   --sandbox read-only \
-  --ask-for-approval never \
   --skip-git-repo-check \
   -o /dev/stdout \
   "$prompt"
