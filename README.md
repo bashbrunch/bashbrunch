@@ -208,6 +208,7 @@ Models are completely dependent on the provider. BashBrunch does not provide any
 | `--remote-max-wait <seconds>` | Pause time between retries   | `-W`                   |
 | `--proxy`                     | Start in proxy mode          | `-X`                   |
 | `--broadcast`                 | Start in broadcast mode      | `-B`                   |
+| `--dek <data_encryption_key>` | Key for E2E encryption       | `-E`                   |
 
 ## Remote Sessions
 
