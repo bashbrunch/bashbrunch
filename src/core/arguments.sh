@@ -3,6 +3,7 @@ proxying=0
 broadcasting=0
 incognito=0
 colorfree=0
+encrypt_key=""
 remote_url=""
 remote_pwd=""
 remote_max_wait=60
@@ -178,6 +179,15 @@ parse_args() {
         ;;
       --broadcast|-B)
         broadcasting=1
+        ;;
+      --dek|-E)
+        if [ -z "$1" ]; then
+          println "Please provide a data encryption key."
+          exit 1
+        fi
+
+        encrypt_key="$1"
+        shift
         ;;
     esac
   done

@@ -5,4 +5,5 @@ source "$brunch_root/src/lib/remote.sh"
 source "$brunch_root/src/lib/inputs.sh"
 source "$brunch_root/src/lib/generations.sh"
 source "$brunch_root/src/lib/cmd.sh"
+source "$brunch_root/src/lib/encryption.sh"
 

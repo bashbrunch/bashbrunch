@@ -39,4 +39,6 @@ Startup flags:
     Start in proxy mode
   --broadcast, -B
     Start in broadcast mode
+  --dek <data_encryption_key>, -E
+    Set a data encryption key for secure communication
 
