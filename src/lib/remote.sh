@@ -7,6 +7,7 @@ remote_push() {
   shift
 
   data=$(printf '%b\n' "$@")
+  data=$(encrypt_data $data)
 
   curl -s "${remote_url}/${endpoint}" \
     -H "Authorization: ${remote_pwd}" \
@@ -80,12 +81,17 @@ fetch_data() {
   local endpoint=$1
   local key=$2
 
-  curl -fs "${remote_url}/${endpoint}/${key}" \
-    -H "Authorization: ${remote_pwd}"
+  local data
+
+  data=$(curl -fs "${remote_url}/${endpoint}/${key}" \
+    -H "Authorization: ${remote_pwd}")
 
   if [ $? -eq 0 ]; then
     save_remote_cursor "$endpoint" "$cursor_key" 1
   fi
+
+  data=$(decrypt_data $data)
+  println "$data"
 }
 
 get_next_key() {
