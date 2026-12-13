@@ -7,27 +7,7 @@ if [ -n "$BRUNCH_ROOT" ]; then
   brunch_root="$BRUNCH_ROOT"
 fi
 
-source "$brunch_root/src/lib/cleanup.sh"
-source "$brunch_root/src/lib/colors.sh"
-source "$brunch_root/src/lib/utils.sh"
-source "$brunch_root/src/lib/remote.sh"
-source "$brunch_root/src/lib/inputs.sh"
-source "$brunch_root/src/lib/generations.sh"
-source "$brunch_root/src/lib/cmd.sh"
-source "$brunch_root/src/core/paths.sh"
-source "$brunch_root/src/core/version.sh"
-source "$brunch_root/src/core/arguments.sh"
-source "$brunch_root/src/core/exports.sh"
-source "$brunch_root/src/mgr/chat.sh"
-source "$brunch_root/src/mgr/control.sh"
-source "$brunch_root/src/mgr/extensions.sh"
-source "$brunch_root/src/tool/shell.sh"
-source "$brunch_root/src/tool/dir.sh"
-source "$brunch_root/src/tool/ssf.sh"
-source "$brunch_root/src/loop/user.sh"
-source "$brunch_root/src/loop/ai.sh"
-source "$brunch_root/src/loop/proxy.sh"
-source "$brunch_root/src/loop/broadcast.sh"
+source "$brunch_root/src/init.sh"
 
 register_cleanup stop_logs_trail
 register_cleanup cleanup_session
