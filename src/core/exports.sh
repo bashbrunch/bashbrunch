@@ -2,6 +2,7 @@ export_variables() {
   export brunch_root
   export remote_max_wait
   export session_dir
+  export encrypt_key
 }
 
 export_functions() {
@@ -15,5 +16,7 @@ export_functions() {
   export -f fetch_data
   export -f get_next_key
   export -f fetch_remote_data
+  export -f encrypt_data
+  export -f decrypt_data
 }
 
